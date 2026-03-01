@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moms Care - Hospital Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #0a2d6e;
+    --blue-mid: #1a56b0;
+    --blue-light: #3b82f6;
+    --blue-pale: #dbeafe;
+    --green-deep: #065f46;
+    --green-mid: #059669;
+    --green-light: #10b981;
+    --green-pale: #d1fae5;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 40px rgba(0,0,0,0.12);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--blue-mid), var(--green-light));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 4px 12px rgba(26,86,176,0.3);
+  }
+
+  .logo-text {
+    font-weight: 800; font-size: 1.3rem;
+    background: linear-gradient(135deg, var(--blue-deep), var(--green-mid));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: -0.3px;
+  }
+
+  .logo-sub { font-size: 0.62rem; color: var(--gray-400); font-weight: 400; letter-spacing: 0.5px; display: block; margin-top: -4px; -webkit-text-fill-color: var(--gray-400); }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 0.2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none; color: var(--gray-600);
+    font-size: 0.875rem; font-weight: 500;
+    padding: 0.4rem 0.75rem; border-radius: 8px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover { background: var(--blue-pale); color: var(--blue-mid); }
+
+  .nav-actions { display: flex; gap: 0.5rem; }
+
+  .btn-login {
+    padding: 0.45rem 1rem; border-radius: 8px;
+    border: 1.5px solid var(--blue-mid); color: var(--blue-mid);
+    background: transparent; font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+  }
+
+  .btn-login:hover { background: var(--blue-pale); }
+
+  .btn-register {
+    padding: 0.45rem 1rem; border-radius: 8px;
+    border: none; color: white;
+    background: linear-gradient(135deg, var(--blue-mid), var(--green-light));
+    font-size: 0.875rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'Outfit', sans-serif;
+    box-shadow: 0 3px 10px rgba(26,86,176,0.3);
+  }
+
+  .btn-register:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(26,86,176,0.4); }
+
+  /* ===== HERO ===== */
+  .hero {
+    margin-top: 68px;
+    background: linear-gradient(135deg, #0a2d6e 0%, #1a56b0 40%, #065f46 100%);
+    padding: 5rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; top: -50%; right: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -20%; left: -5%;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-content { max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 0.35rem 0.9rem; border-radius: 50px;
+    color: #a7f3d0; font-size: 0.8rem; font-weight: 500;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    color: white; font-weight: 700;
+    line-height: 1.2; margin-bottom: 1rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero h1 span { color: #6ee7b7; font-style: italic; }
+
+  .hero p {
+    color: rgba(255,255,255,0.75); font-size: 1.05rem;
+    max-width: 580px; margin: 0 auto 2.5rem; line-height: 1.7;
+  }
+
+  .search-bar {
+    display: flex; gap: 0; background: white;
+    border-radius: 14px; padding: 6px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    max-width: 620px; margin: 0 auto 3rem;
+  }
+
+  .search-bar input {
+    flex: 1; border: none; outline: none;
+    padding: 0.75rem 1rem; font-size: 0.95rem;
+    font-family: 'Outfit', sans-serif; color: var(--gray-800);
+    background: transparent;
+  }
+
+  .search-bar select {
+    border: none; outline: none; background: var(--gray-100);
+    padding: 0.75rem 1rem; font-family: 'Outfit', sans-serif;
+    color: var(--gray-600); font-size: 0.875rem;
+    border-radius: 8px; cursor: pointer;
+    margin-right: 6px;
+  }
+
+  .search-btn {
+    padding: 0.75rem 1.5rem; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue-light), var(--green-light));
+    color: white; font-weight: 600; font-size: 0.9rem;
+    cursor: pointer; font-family: 'Outfit', sans-serif;
+    transition: all 0.2s; white-space: nowrap;
+  }
+
+  .search-btn:hover { transform: scale(1.02); }
+
+  .hero-stats {
+    display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num { font-size: 1.8rem; font-weight: 800; color: #6ee7b7; }
+  .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ===== DASHBOARD ===== */
+  .dashboard { padding: 4rem 2rem; max-width: 1300px; margin: 0 auto; }
+
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .section-badge {
+    display: inline-block;
+    background: var(--blue-pale); color: var(--blue-mid);
+    padding: 0.3rem 0.9rem; border-radius: 50px;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.5px;
+    margin-bottom: 0.75rem; text-transform: uppercase;
+  }
+  .section-title { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 800; color: var(--blue-deep); }
+  .section-sub { color: var(--gray-400); margin-top: 0.5rem; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .service-card {
+    background: white; border-radius: var(--radius-lg);
+    padding: 1.75rem 1.5rem;
+    cursor: pointer; transition: all 0.25s;
+    border: 1.5px solid var(--gray-200);
+    position: relative; overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .service-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 3px;
+    background: var(--card-accent, linear-gradient(90deg, var(--blue-mid), var(--green-light)));
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: transparent;
+  }
+
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1rem;
+    background: var(--icon-bg, var(--blue-pale));
+  }
+
+  .card-title { font-size: 0.95rem; font-weight: 700; color: var(--gray-800); margin-bottom: 0.3rem; }
+  .card-desc { font-size: 0.78rem; color: var(--gray-400); line-height: 1.5; }
+
+  .card-arrow {
+    position: absolute; bottom: 1.25rem; right: 1.25rem;
+    width: 28px; height: 28px; border-radius: 8px;
+    background: var(--gray-100); display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: var(--gray-600); transition: all 0.2s;
+  }
+
+  .service-card:hover .card-arrow { background: var(--blue-mid); color: white; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none; position: fixed;
+    inset: 0; background: rgba(10,45,110,0.5);
+    backdrop-filter: blur(6px);
+    z-index: 2000; align-items: center; justify-content: center; padding: 1rem;
+  }
+
+  .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+  .modal {
+    background: white; border-radius: var(--radius-lg);
+    width: 100%; max-width: 560px;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    animation: slideUp 0.25s ease;
+  }
+
+  .modal-header {
+    padding: 1.5rem 1.75rem 1rem;
+    border-bottom: 1px solid var(--gray-200);
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; background: white; z-index: 1;
+  }
+
+  .modal-title-area { display: flex; align-items: center; gap: 0.75rem; }
+  .modal-icon { font-size: 1.5rem; }
+  .modal-title { font-size: 1.15rem; font-weight: 700; color: var(--blue-deep); }
+  .modal-subtitle { font-size: 0.78rem; color: var(--gray-400); }
+
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 8px;
+    border: none; background: var(--gray-100);
+    cursor: pointer; font-size: 1rem; color: var(--gray-600);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { background: #fee2e2; color: #ef4444; }
+
+  .modal-body { padding: 1.5rem 1.75rem; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-row.full { grid-template-columns: 1fr; }
+
+  .form-group { margin-bottom: 1rem; }
+  .form-label {
+    display: block; font-size: 0.8rem; font-weight: 600;
+    color: var(--gray-600); margin-bottom: 0.4rem;
+    text-transform: uppercase; letter-spacing: 0.3px;
+  }
+
+  .form-control {
+    width: 100%; padding: 0.65rem 0.9rem;
+    border: 1.5px solid var(--gray-200); border-radius: 10px;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+    color: var(--gray-800); transition: all 0.2s;
+    background: var(--gray-50);
+  }
+
+  .form-control:focus {
+    outline: none; border-color: var(--blue-light);
+    background: white; box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  }
+
+  select.form-control { cursor: pointer; }
+  textarea.form-control { resize: vertical; min-height: 80px; }
+
+  .modal-footer {
+    padding: 1rem 1.75rem 1.5rem;
+    display: flex; gap: 0.75rem; justify-content: flex-end;
+  }
+
+  .btn-cancel {
+    padding: 0.65rem 1.25rem; border-radius: 10px;
+    border: 1.5px solid var(--gray-200); background: white;
+    color: var(--gray-600); font-weight: 600; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+
+  .btn-cancel:hover { background: var(--gray-100); }
+
+  .btn-submit {
+    padding: 0.65rem 1.5rem; border-radius: 10px;
+    border: none; color: white;
+    background: linear-gradient(135deg, var(--blue-mid), var(--green-light));
+    font-weight: 700; cursor: pointer;
+    font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+    box-shadow: 0 4px 12px rgba(26,86,176,0.3);
+    transition: all 0.2s;
+  }
+
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(26,86,176,0.4); }
+
+  /* ===== ALERTS ===== */
+  .alert-container {
+    position: fixed; top: 80px; right: 1.5rem; z-index: 3000;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    max-width: 360px;
+  }
+
+  .alert {
+    padding: 1rem 1.25rem; border-radius: 14px;
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    animation: slideInRight 0.3s ease;
+    border-left: 4px solid;
+  }
+
+  @keyframes slideInRight {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+
+  .alert-success {
+    background: #f0fdf4; border-color: var(--green-light);
+    color: var(--green-deep);
+  }
+
+  .alert-error {
+    background: #fef2f2; border-color: #ef4444;
+    color: #991b1b;
+  }
+
+  .alert-icon { font-size: 1.2rem; flex-shrink: 0; margin-top: 1px; }
+  .alert-content { flex: 1; }
+  .alert-title { font-weight: 700; font-size: 0.9rem; }
+  .alert-msg { font-size: 0.8rem; margin-top: 2px; opacity: 0.8; }
+
+  /* ===== SECTIONS ===== */
+  .info-section { background: white; padding: 4rem 2rem; }
+
+  .doctors-grid {
+    max-width: 1300px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;
+  }
+
+  .doctor-card {
+    background: var(--gray-50); border-radius: var(--radius-lg);
+    padding: 2rem 1.5rem; text-align: center;
+    border: 1.5px solid var(--gray-200); transition: all 0.25s;
+  }
+
+  .doctor-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--blue-light); }
+
+  .doctor-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, var(--blue-pale), var(--green-pale));
+    border: 3px solid white; box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .doctor-name { font-weight: 700; color: var(--blue-deep); margin-bottom: 0.25rem; }
+  .doctor-spec { font-size: 0.8rem; color: var(--green-mid); font-weight: 600; margin-bottom: 0.5rem; }
+  .doctor-avail { font-size: 0.75rem; color: var(--gray-400); }
+
+  /* Pharmacy section */
+  .pharmacy-section { padding: 4rem 2rem; max-width: 1300px; margin: 0 auto; }
+  .medicines-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+  }
+
+  .med-card {
+    background: white; border-radius: var(--radius);
+    padding: 1.25rem; border: 1.5px solid var(--gray-200);
+    transition: all 0.2s; cursor: pointer;
+  }
+
+  .med-card:hover { border-color: var(--green-light); box-shadow: var(--shadow-md); }
+  .med-emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+  .med-name { font-weight: 700; font-size: 0.9rem; color: var(--gray-800); }
+  .med-cat { font-size: 0.75rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+  .med-price { font-size: 1rem; font-weight: 800; color: var(--green-mid); }
+  .med-btn {
+    margin-top: 0.75rem; width: 100%;
+    padding: 0.5rem; border-radius: 8px;
+    border: none; background: var(--green-pale); color: var(--green-deep);
+    font-weight: 600; font-size: 0.8rem; cursor: pointer;
+    font-family: 'Outfit', sans-serif; transition: all 0.2s;
+  }
+  .med-btn:hover { background: var(--green-light); color: white; }
+
+  /* Footer */
+  footer {
+    background: var(--blue-deep); color: rgba(255,255,255,0.7);
+    padding: 3rem 2rem 1.5rem; text-align: center;
+  }
+
+  footer h3 { color: white; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.85rem; }
+  .footer-links { display: flex; justify-content: center; gap: 1.5rem; margin: 1rem 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.85rem; }
+  .footer-links a:hover { color: #6ee7b7; }
+  .footer-bottom { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1); font-size: 0.8rem; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--gray-100); }
+  ::-webkit-scrollbar-thumb { background: var(--blue-light); border-radius: 4px; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .search-bar { flex-direction: column; }
+    .search-bar select { margin-right: 0; margin-bottom: 6px; }
+  }
+
+  /* Section visibility */
+  .page-section { display: none; }
+  .page-section.active { display: block; }
+  #home-section { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ALERT CONTAINER -->
+<div class="alert-container" id="alertContainer"></div>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showSection('home')">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <div class="logo-text">Moms Care</div>
+      <span class="logo-sub">Hospital & Pharmacy</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#" onclick="showSection('home')">Home</a></li>
+    <li><a href="#" onclick="showSection('about')">About</a></li>
+    <li><a href="#" onclick="showSection('services')">Services</a></li>
+    <li><a href="#" onclick="showSection('doctors')">Doctors</a></li>
+    <li><a href="#" onclick="showSection('pharmacy')">Pharmacy</a></li>
+    <li><a href="#" onclick="openModal('labTest')">Lab Tests</a></li>
+    <li><a href="#" onclick="showSection('contact')">Contact</a></li>
+  </ul>
+
+  <div class="nav-actions">
+    <button class="btn-login" onclick="openModal('login')">Login</button>
+    <button class="btn-register" onclick="openModal('register')">Register</button>
+  </div>
+</nav>
+
+<!-- ===== HOME SECTION ===== -->
+<div id="home-section" class="page-section active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">🌿 Trusted Healthcare Since 2005</div>
+      <h1>Hospital Management<br><span>System Portal</span></h1>
+      <p>Seamlessly manage patient care, appointments, pharmacy, and lab tests from one powerful, unified platform.</p>
+
+      <div class="search-bar">
+        <input type="text" placeholder="Search doctors, services, medicines..." id="heroSearch">
+        <select>
+          <option>All Services</option>
+          <option>Doctors</option>
+          <option>Medicines</option>
+          <option>Lab Tests</option>
+          <option>Departments</option>
+        </select>
+        <button class="search-btn" onclick="handleSearch()">🔍 Search</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">15K+</div><div class="stat-label">Patients Served</div></div>
+        <div class="stat"><div class="stat-num">120+</div><div class="stat-label">Expert Doctors</div></div>
+        <div class="stat"><div class="stat-num">45+</div><div class="stat-label">Specialties</div></div>
+        <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Emergency Care</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SERVICES -->
+  <section class="dashboard" id="services-section">
+    <div class="section-header">
+      <div class="section-badge">Dashboard</div>
+      <h2 class="section-title">Hospital Management Portal</h2>
+      <p class="section-sub">Access all hospital services and management tools from a single dashboard</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card" onclick="openModal('register')" style="--card-accent: linear-gradient(90deg,#1a56b0,#3b82f6)">
+        <div class="card-icon" style="--icon-bg:#dbeafe">👤</div>
+        <div class="card-title">Patient Registration</div>
+        <div class="card-desc">Register new patients with complete medical info</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('login')" style="--card-accent: linear-gradient(90deg,#059669,#10b981)">
+        <div class="card-icon" style="--icon-bg:#d1fae5">🔐</div>
+        <div class="card-title">Patient Login</div>
+        <div class="card-desc">Secure login to access patient portal</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('appointment')" style="--card-accent: linear-gradient(90deg,#7c3aed,#8b5cf6)">
+        <div class="card-icon" style="--icon-bg:#ede9fe">📅</div>
+        <div class="card-title">Book Appointment</div>
+        <div class="card-desc">Schedule with specialists at your convenience</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('addDoctor')" style="--card-accent: linear-gradient(90deg,#0a2d6e,#1a56b0)">
+        <div class="card-icon" style="--icon-bg:#dbeafe">👨‍⚕️</div>
+        <div class="card-title">Doctor Management</div>
+        <div class="card-desc">Add and manage doctors and their schedules</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('pharmacy')" style="--card-accent: linear-gradient(90deg,#065f46,#10b981)">
+        <div class="card-icon" style="--icon-bg:#d1fae5">💊</div>
+        <div class="card-title">Pharmacy / Buy Medicines</div>
+        <div class="card-desc">Order medicines with prescription support</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('labTest')" style="--card-accent: linear-gradient(90deg,#b45309,#f59e0b)">
+        <div class="card-icon" style="--icon-bg:#fef3c7">🔬</div>
+        <div class="card-title">Lab Test Booking</div>
+        <div class="card-desc">Book diagnostic and pathology tests</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('admit')" style="--card-accent: linear-gradient(90deg,#be123c,#f43f5e)">
+        <div class="card-icon" style="--icon-bg:#ffe4e6">🏥</div>
+        <div class="card-title">Admit Patient</div>
+        <div class="card-desc">Process patient admissions and ward allocation</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('discharge')" style="--card-accent: linear-gradient(90deg,#0369a1,#0ea5e9)">
+        <div class="card-icon" style="--icon-bg:#e0f2fe">🚪</div>
+        <div class="card-title">Discharge Patient</div>
+        <div class="card-desc">Process discharges and generate summaries</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('billing')" style="--card-accent: linear-gradient(90deg,#a16207,#eab308)">
+        <div class="card-icon" style="--icon-bg:#fef9c3">💰</div>
+        <div class="card-title">Billing & Payments</div>
+        <div class="card-desc">Generate invoices and process payments</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('medRecord')" style="--card-accent: linear-gradient(90deg,#0f766e,#14b8a6)">
+        <div class="card-icon" style="--icon-bg:#ccfbf1">📋</div>
+        <div class="card-title">Medical Records</div>
+        <div class="card-desc">View and update patient medical history</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('staff')" style="--card-accent: linear-gradient(90deg,#6d28d9,#a78bfa)">
+        <div class="card-icon" style="--icon-bg:#ede9fe">👥</div>
+        <div class="card-title">Staff Management</div>
+        <div class="card-desc">Manage nurses, technicians and other staff</div>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="service-card" onclick="openModal('emergency')" style="--card-accent: linear-gradient(90deg,#dc2626,#ef4444)">
+        <div class="card-icon" style="--icon-bg:#fee2e2">🚨</div>
+        <div class="card-title">Emergency Care</div>
+        <div class="card-desc">Immediate emergency triage and care entry</div>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===== DOCTORS SECTION ===== -->
+<div id="doctors-section" class="page-section">
+  <div class="info-section">
+    <div class="section-header">
+      <div class="section-badge">Our Team</div>
+      <h2 class="section-title">Expert Medical Professionals</h2>
+      <p class="section-sub">Board-certified specialists dedicated to your care</p>
+    </div>
+    <div class="doctors-grid">
+      <div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><div class="doctor-name">Dr. Rajiv Sharma</div><div class="doctor-spec">Cardiologist</div><div class="doctor-avail">Mon–Fri, 9AM–5PM</div></div>
+      <div class="doctor-card"><div class="doctor-avatar">👩‍⚕️</div><div class="doctor-name">Dr. Priya Nair</div><div class="doctor-spec">Gynecologist</div><div class="doctor-avail">Mon–Sat, 10AM–6PM</div></div>
+      <div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><div class="doctor-name">Dr. Arjun Mehta</div><div class="doctor-spec">Orthopedic</div><div class="doctor-avail">Tue–Sat, 9AM–4PM</div></div>
+      <div class="doctor-card"><div class="doctor-avatar">👩‍⚕️</div><div class="doctor-name">Dr. Sunita Rao</div><div class="doctor-spec">Pediatrician</div><div class="doctor-avail">Mon–Fri, 8AM–3PM</div></div>
+      <div class="doctor-card"><div class="doctor-avatar">👨‍⚕️</div><div class="doctor-name">Dr. Vikram Das</div><div class="doctor-spec">Neurologist</div><div class="doctor-avail">Wed–Sun, 11AM–7PM</div></div>
+      <div class="doctor-card"><div class="doctor-avatar">👩‍⚕️</div><div class="doctor-name">Dr. Kavya Pillai</div><div class="doctor-spec">Dermatologist</div><div class="doctor-avail">Mon–Thu, 10AM–5PM</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PHARMACY SECTION ===== -->
+<div id="pharmacy-section" class="page-section">
+  <section class="pharmacy-section">
+    <div class="section-header">
+      <div class="section-badge">Pharmacy</div>
+      <h2 class="section-title">Buy Medicines Online</h2>
+      <p class="section-sub">Genuine medicines delivered to your bedside or home</p>
+    </div>
+    <div class="medicines-grid">
+      <div class="med-card"><div class="med-emoji">💊</div><div class="med-name">Paracetamol 500mg</div><div class="med-cat">Analgesic</div><div class="med-price">₹45</div><button class="med-btn" onclick="orderMed('Paracetamol 500mg')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🩹</div><div class="med-name">Amoxicillin 250mg</div><div class="med-cat">Antibiotic</div><div class="med-price">₹120</div><button class="med-btn" onclick="orderMed('Amoxicillin 250mg')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🫀</div><div class="med-name">Atorvastatin 10mg</div><div class="med-cat">Cardiac</div><div class="med-price">₹89</div><button class="med-btn" onclick="orderMed('Atorvastatin 10mg')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🌡️</div><div class="med-name">Ibuprofen 400mg</div><div class="med-cat">Anti-inflammatory</div><div class="med-price">₹55</div><button class="med-btn" onclick="orderMed('Ibuprofen 400mg')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">💉</div><div class="med-name">Insulin Glargine</div><div class="med-cat">Diabetes</div><div class="med-price">₹850</div><button class="med-btn" onclick="orderMed('Insulin Glargine')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🧴</div><div class="med-name">Cough Syrup 100ml</div><div class="med-cat">Respiratory</div><div class="med-price">₹68</div><button class="med-btn" onclick="orderMed('Cough Syrup')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🫁</div><div class="med-name">Salbutamol Inhaler</div><div class="med-cat">Respiratory</div><div class="med-price">₹220</div><button class="med-btn" onclick="orderMed('Salbutamol Inhaler')">Add to Order</button></div>
+      <div class="med-card"><div class="med-emoji">🧠</div><div class="med-name">Metformin 500mg</div><div class="med-cat">Diabetes</div><div class="med-price">₹38</div><button class="med-btn" onclick="orderMed('Metformin 500mg')">Add to Order</button></div>
+    </div>
+  </section>
+</div>
+
+<!-- ===== ABOUT SECTION ===== -->
+<div id="about-section" class="page-section">
+  <div class="info-section">
+    <div style="max-width:900px;margin:0 auto;text-align:center">
+      <div class="section-badge">About Us</div>
+      <h2 class="section-title" style="margin-bottom:1.5rem">Moms Care Hospital</h2>
+      <p style="color:var(--gray-600);line-height:1.8;font-size:1.05rem;margin-bottom:2rem">
+        Founded in 2005, Moms Care is a leading multi-specialty hospital committed to providing world-class healthcare with warmth and compassion. Our state-of-the-art facility houses 200+ beds, advanced diagnostic laboratories, a fully stocked pharmacy, and a team of 120+ expert doctors across 45+ specialties.
+      </p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;text-align:center">
+        <div style="background:var(--blue-pale);padding:2rem;border-radius:var(--radius-lg)"><div style="font-size:2.5rem;font-weight:800;color:var(--blue-mid)">200+</div><div style="color:var(--gray-600);font-weight:600">Hospital Beds</div></div>
+        <div style="background:var(--green-pale);padding:2rem;border-radius:var(--radius-lg)"><div style="font-size:2.5rem;font-weight:800;color:var(--green-mid)">NABH</div><div style="color:var(--gray-600);font-weight:600">Accredited</div></div>
+        <div style="background:var(--blue-pale);padding:2rem;border-radius:var(--radius-lg)"><div style="font-size:2.5rem;font-weight:800;color:var(--blue-mid)">20yrs</div><div style="color:var(--gray-600);font-weight:600">Of Excellence</div></div>
+        <div style="background:var(--green-pale);padding:2rem;border-radius:var(--radius-lg)"><div style="font-size:2.5rem;font-weight:800;color:var(--green-mid)">4.8★</div><div style="color:var(--gray-600);font-weight:600">Patient Rating</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONTACT SECTION ===== -->
+<div id="contact-section" class="page-section">
+  <div class="info-section">
+    <div style="max-width:700px;margin:0 auto">
+      <div class="section-header">
+        <div class="section-badge">Contact</div>
+        <h2 class="section-title">Get In Touch</h2>
+      </div>
+      <div style="background:white;border-radius:var(--radius-lg);padding:2rem;border:1.5px solid var(--gray-200)">
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" type="text" placeholder="Your name"></div>
+          <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" placeholder="Your email"></div>
+        </div>
+        <div class="form-group"><label class="form-label">Subject</label><input class="form-control" type="text" placeholder="How can we help?"></div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-control" rows="4" placeholder="Your message..."></textarea></div>
+        <button class="btn-submit" style="width:100%;padding:0.85rem" onclick="showAlert('success','Message Sent!','We will get back to you within 24 hours.')">Send Message</button>
+      </div>
+      <div style="margin-top:2rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;text-align:center">
+        <div style="background:var(--blue-pale);padding:1.5rem;border-radius:var(--radius)"><div style="font-size:1.5rem">📍</div><div style="font-weight:700;color:var(--blue-deep);margin-top:0.5rem">Location</div><div style="font-size:0.85rem;color:var(--gray-600);margin-top:0.25rem">123 Health Ave, Hyderabad</div></div>
+        <div style="background:var(--green-pale);padding:1.5rem;border-radius:var(--radius)"><div style="font-size:1.5rem">📞</div><div style="font-weight:700;color:var(--green-deep);margin-top:0.5rem">Phone</div><div style="font-size:0.85rem;color:var(--gray-600);margin-top:0.25rem">+91 98765 43210</div></div>
+        <div style="background:var(--blue-pale);padding:1.5rem;border-radius:var(--radius)"><div style="font-size:1.5rem">🕐</div><div style="font-weight:700;color:var(--blue-deep);margin-top:0.5rem">Hours</div><div style="font-size:0.85rem;color:var(--gray-600);margin-top:0.25rem">24/7 Emergency</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <h3>🏥 Moms Care</h3>
+  <p>Compassionate Healthcare for Every Family</p>
+  <div class="footer-links">
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('about')">About</a>
+    <a href="#" onclick="showSection('doctors')">Doctors</a>
+    <a href="#" onclick="showSection('pharmacy')">Pharmacy</a>
+    <a href="#" onclick="showSection('contact')">Contact</a>
+  </div>
+  <div class="footer-bottom">© 2025 Moms Care Hospital. All Rights Reserved. | NABH Accredited | ISO 9001:2015</div>
+</footer>
+
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- PATIENT REGISTRATION -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">👤</span>
+        <div><div class="modal-title">Patient Registration</div><div class="modal-subtitle">Register new patient in the system</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('register')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name *</label><input class="form-control" id="reg-fname" type="text" placeholder="First name"></div>
+        <div class="form-group"><label class="form-label">Last Name *</label><input class="form-control" id="reg-lname" type="text" placeholder="Last name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date of Birth *</label><input class="form-control" id="reg-dob" type="date"></div>
+        <div class="form-group"><label class="form-label">Gender *</label><select class="form-control" id="reg-gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone *</label><input class="form-control" id="reg-phone" type="tel" placeholder="+91 00000 00000"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="reg-email" type="email" placeholder="patient@email.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Blood Group</label><select class="form-control"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div>
+        <div class="form-group"><label class="form-label">Emergency Contact</label><input class="form-control" type="tel" placeholder="Emergency number"></div>
+      </div>
+      <div class="form-group form-row full"><label class="form-label">Address</label><input class="form-control" type="text" placeholder="Full address"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Password *</label><input class="form-control" id="reg-pass" type="password" placeholder="Create password"></div>
+        <div class="form-group"><label class="form-label">Confirm Password *</label><input class="form-control" id="reg-cpass" type="password" placeholder="Confirm password"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('register')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('register')">Register Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">🔐</span>
+        <div><div class="modal-title">Patient Login</div><div class="modal-subtitle">Sign in to your patient portal</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('login')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Email / Patient ID *</label><input class="form-control" id="login-email" type="text" placeholder="Enter email or patient ID"></div>
+      <div class="form-group"><label class="form-label">Password *</label><input class="form-control" id="login-pass" type="password" placeholder="Enter password"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+        <label style="font-size:0.85rem;color:var(--gray-600);cursor:pointer"><input type="checkbox"> Remember me</label>
+        <a href="#" style="font-size:0.85rem;color:var(--blue-mid);text-decoration:none">Forgot password?</a>
+      </div>
+      <div style="background:var(--blue-pale);padding:0.75rem 1rem;border-radius:10px;font-size:0.8rem;color:var(--blue-mid)">
+        <strong>Demo:</strong> Use email "demo@momscare.com" and password "demo123" to test login.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('login')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('login')">Login</button>
+    </div>
+  </div>
+</div>
+
+<!-- APPOINTMENT -->
+<div class="modal-overlay" id="modal-appointment">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">📅</span>
+        <div><div class="modal-title">Book Appointment</div><div class="modal-subtitle">Schedule a consultation</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('appointment')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label">Phone *</label><input class="form-control" type="tel" placeholder="Phone number"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Department *</label><select class="form-control"><option value="">Select</option><option>Cardiology</option><option>Gynecology</option><option>Orthopedics</option><option>Pediatrics</option><option>Neurology</option><option>Dermatology</option><option>General Medicine</option></select></div>
+        <div class="form-group"><label class="form-label">Doctor *</label><select class="form-control"><option value="">Select Doctor</option><option>Dr. Rajiv Sharma</option><option>Dr. Priya Nair</option><option>Dr. Arjun Mehta</option><option>Dr. Sunita Rao</option><option>Dr. Vikram Das</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date *</label><input class="form-control" type="date"></div>
+        <div class="form-group"><label class="form-label">Time Slot *</label><select class="form-control"><option value="">Select Slot</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Reason for Visit</label><textarea class="form-control" rows="2" placeholder="Brief description of symptoms or reason..."></textarea></div>
+      <div class="form-group"><label class="form-label">Appointment Type</label><select class="form-control"><option>In-Person</option><option>Video Consultation</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('appointment')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('appointment')">Book Appointment</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD DOCTOR -->
+<div class="modal-overlay" id="modal-addDoctor">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">👨‍⚕️</span>
+        <div><div class="modal-title">Doctor Management</div><div class="modal-subtitle">Add a new doctor to the system</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('addDoctor')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Doctor Name *</label><input class="form-control" type="text" placeholder="Dr. Full Name"></div>
+        <div class="form-group"><label class="form-label">Specialization *</label><select class="form-control"><option value="">Select</option><option>Cardiologist</option><option>Gynecologist</option><option>Orthopedic</option><option>Pediatrician</option><option>Neurologist</option><option>Dermatologist</option><option>General Surgeon</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Qualification *</label><input class="form-control" type="text" placeholder="MBBS, MD, etc."></div>
+        <div class="form-group"><label class="form-label">Experience (Years)</label><input class="form-control" type="number" placeholder="10"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone *</label><input class="form-control" type="tel" placeholder="Contact number"></div>
+        <div class="form-group"><label class="form-label">Email *</label><input class="form-control" type="email" placeholder="doctor@momscare.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Consulting Days</label><input class="form-control" type="text" placeholder="Mon, Tue, Wed..."></div>
+        <div class="form-group"><label class="form-label">Consultation Fee (₹)</label><input class="form-control" type="number" placeholder="500"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('addDoctor')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('addDoctor')">Add Doctor</button>
+    </div>
+  </div>
+</div>
+
+<!-- PHARMACY -->
+<div class="modal-overlay" id="modal-pharmacy">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">💊</span>
+        <div><div class="modal-title">Order Medicines</div><div class="modal-subtitle">Place a pharmacy order</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('pharmacy')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Patient name"></div>
+        <div class="form-group"><label class="form-label">Patient ID / Phone</label><input class="form-control" type="text" placeholder="ID or phone"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Medicine Name *</label><input class="form-control" type="text" id="pharm-med" placeholder="Search medicine name..."></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Quantity *</label><input class="form-control" type="number" placeholder="1" min="1"></div>
+        <div class="form-group"><label class="form-label">Dosage Form</label><select class="form-control"><option>Tablet</option><option>Capsule</option><option>Syrup</option><option>Injection</option><option>Cream</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Upload Prescription</label><input class="form-control" type="file" accept=".jpg,.jpeg,.png,.pdf"></div>
+      <div class="form-group"><label class="form-label">Delivery Option</label><select class="form-control"><option>Counter Pickup</option><option>Bedside Delivery (In-patient)</option><option>Home Delivery</option></select></div>
+      <div class="form-group"><label class="form-label">Special Instructions</label><textarea class="form-control" rows="2" placeholder="Any special instructions..."></textarea></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('pharmacy')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('pharmacy')">Place Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- LAB TEST -->
+<div class="modal-overlay" id="modal-labTest">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">🔬</span>
+        <div><div class="modal-title">Lab Test Booking</div><div class="modal-subtitle">Schedule diagnostic tests</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('labTest')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label">Age / Gender</label><input class="form-control" type="text" placeholder="32 / Female"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Test Category *</label><select class="form-control"><option value="">Select Category</option><option>Blood Tests</option><option>Urine Tests</option><option>X-Ray</option><option>MRI Scan</option><option>CT Scan</option><option>ECG</option><option>Ultrasound</option><option>Biopsy</option></select></div>
+      <div class="form-group"><label class="form-label">Specific Test(s) *</label><input class="form-control" type="text" placeholder="e.g., CBC, LFT, Blood Sugar Fasting"></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Preferred Date *</label><input class="form-control" type="date"></div>
+        <div class="form-group"><label class="form-label">Preferred Time</label><select class="form-control"><option>7:00 AM</option><option>8:00 AM</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Referred By (Doctor)</label><input class="form-control" type="text" placeholder="Referring doctor name"></div>
+      <div class="form-group"><label class="form-label">Sample Collection</label><select class="form-control"><option>Lab Visit</option><option>Home Sample Collection</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('labTest')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('labTest')">Book Test</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIT PATIENT -->
+<div class="modal-overlay" id="modal-admit">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">🏥</span>
+        <div><div class="modal-title">Admit Patient</div><div class="modal-subtitle">Process patient admission</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('admit')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label">Patient ID</label><input class="form-control" type="text" placeholder="Existing ID (if any)"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Department *</label><select class="form-control"><option value="">Select</option><option>General Ward</option><option>ICU</option><option>Cardiac Care</option><option>Maternity</option><option>Pediatric</option><option>Orthopedic</option><option>Surgical</option></select></div>
+        <div class="form-group"><label class="form-label">Ward / Bed No. *</label><input class="form-control" type="text" placeholder="e.g., G-204"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Admitting Doctor *</label><select class="form-control"><option>Dr. Rajiv Sharma</option><option>Dr. Priya Nair</option><option>Dr. Arjun Mehta</option><option>Dr. Sunita Rao</option></select></div>
+        <div class="form-group"><label class="form-label">Admission Date *</label><input class="form-control" type="date"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Diagnosis / Reason for Admission *</label><textarea class="form-control" rows="2" placeholder="Primary diagnosis..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Attendant Name</label><input class="form-control" type="text" placeholder="Family member"></div>
+        <div class="form-group"><label class="form-label">Attendant Phone</label><input class="form-control" type="tel" placeholder="Contact number"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('admit')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('admit')">Admit Patient</button>
+    </div>
+  </div>
+</div>
+
+<!-- DISCHARGE PATIENT -->
+<div class="modal-overlay" id="modal-discharge">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">🚪</span>
+        <div><div class="modal-title">Discharge Patient</div><div class="modal-subtitle">Process patient discharge</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('discharge')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient ID *</label><input class="form-control" type="text" placeholder="Patient ID"></div>
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Ward / Bed No.</label><input class="form-control" type="text" placeholder="e.g., G-204"></div>
+        <div class="form-group"><label class="form-label">Discharge Date *</label><input class="form-control" type="date"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Discharge Condition *</label><select class="form-control"><option value="">Select</option><option>Recovered</option><option>Improved</option><option>Referred</option><option>LAMA (Left Against Medical Advice)</option><option>Deceased</option></select></div>
+      <div class="form-group"><label class="form-label">Discharge Summary / Instructions</label><textarea class="form-control" rows="3" placeholder="Discharge notes, follow-up instructions..."></textarea></div>
+      <div class="form-group"><label class="form-label">Follow-up Date</label><input class="form-control" type="date"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('discharge')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('discharge')">Process Discharge</button>
+    </div>
+  </div>
+</div>
+
+<!-- BILLING -->
+<div class="modal-overlay" id="modal-billing">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">💰</span>
+        <div><div class="modal-title">Billing & Payments</div><div class="modal-subtitle">Generate invoice and process payment</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('billing')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient ID *</label><input class="form-control" type="text" placeholder="Patient ID"></div>
+        <div class="form-group"><label class="form-label">Patient Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Consultation Fee (₹)</label><input class="form-control" type="number" placeholder="0.00"></div>
+        <div class="form-group"><label class="form-label">Room Charges (₹)</label><input class="form-control" type="number" placeholder="0.00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Medicine Cost (₹)</label><input class="form-control" type="number" placeholder="0.00"></div>
+        <div class="form-group"><label class="form-label">Lab Test Charges (₹)</label><input class="form-control" type="number" placeholder="0.00"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Other Charges (₹)</label><input class="form-control" type="number" placeholder="0.00"></div>
+        <div class="form-group"><label class="form-label">Discount (%)</label><input class="form-control" type="number" placeholder="0" max="100"></div>
+      </div>
+      <div style="background:var(--blue-pale);padding:1rem;border-radius:10px;margin-bottom:1rem">
+        <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--blue-deep)">
+          <span>Estimated Total</span><span>₹ —</span>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Payment Method *</label><select class="form-control"><option value="">Select</option><option>Cash</option><option>Credit Card</option><option>Debit Card</option><option>UPI</option><option>Insurance</option><option>Net Banking</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('billing')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('billing')">Process Payment</button>
+    </div>
+  </div>
+</div>
+
+<!-- MEDICAL RECORDS -->
+<div class="modal-overlay" id="modal-medRecord">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">📋</span>
+        <div><div class="modal-title">Medical Records</div><div class="modal-subtitle">View and update patient records</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('medRecord')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient ID *</label><input class="form-control" type="text" placeholder="Search patient ID"></div>
+        <div class="form-group"><label class="form-label">Patient Name</label><input class="form-control" type="text" placeholder="Auto-filled"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Visit Date</label><input class="form-control" type="date"></div>
+        <div class="form-group"><label class="form-label">Doctor</label><select class="form-control"><option>Dr. Rajiv Sharma</option><option>Dr. Priya Nair</option><option>Dr. Arjun Mehta</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Diagnosis *</label><input class="form-control" type="text" placeholder="Primary diagnosis"></div>
+      <div class="form-group"><label class="form-label">Prescription / Treatment</label><textarea class="form-control" rows="3" placeholder="Medicines prescribed, treatment plan..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Vital Signs</label><input class="form-control" type="text" placeholder="BP: 120/80, Temp: 98.6°F"></div>
+        <div class="form-group"><label class="form-label">Allergies</label><input class="form-control" type="text" placeholder="Known allergies"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Upload Reports</label><input class="form-control" type="file" multiple></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('medRecord')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('medRecord')">Update Record</button>
+    </div>
+  </div>
+</div>
+
+<!-- STAFF MANAGEMENT -->
+<div class="modal-overlay" id="modal-staff">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title-area">
+        <span class="modal-icon">👥</span>
+        <div><div class="modal-title">Staff Management</div><div class="modal-subtitle">Add new staff member</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('staff')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Staff Name *</label><input class="form-control" type="text" placeholder="Full name"></div>
+        <div class="form-group"><label class="form-label">Role *</label><select class="form-control"><option value="">Select</option><option>Nurse</option><option>Lab Technician</option><option>Pharmacist</option><option>Admin Staff</option><option>Security</option><option>Housekeeper</option><option>Accountant</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Department</label><select class="form-control"><option>General Ward</option><option>ICU</option><option>Pharmacy</option><option>Laboratory</option><option>Administration</option><option>Emergency</option></select></div>
+        <div class="form-group"><label class="form-label">Shift</label><select class="form-control"><option>Morning (6AM-2PM)</option><option>Evening (2PM-10PM)</option><option>Night (10PM-6AM)</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Phone *</label><input class="form-control" type="tel" placeholder="Contact number"></div>
+        <div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" placeholder="staff@momscare.com"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date of Joining</label><input class="form-control" type="date"></div>
+        <div class="form-group"><label class="form-label">Salary (₹)</label><input class="form-control" type="number" placeholder="Monthly salary"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('staff')">Cancel</button>
+      <button class="btn-submit" onclick="submitForm('staff')">Add Staff</button>
+    </div>
+  </div>
+</div>
+
+<!-- EMERGENCY -->
+<div class="modal-overlay" id="modal-emergency">
+  <div class="modal">
+    <div class="modal-header" style="background: linear-gradient(135deg, #dc2626, #b91c1c); border-radius: var(--radius-lg) var(--radius-lg) 0 0;">
+      <div class="modal-title-area">
+        <span class="modal-icon">🚨</span>
+        <div><div class="modal-title" style="color:white">Emergency Care</div><div class="modal-subtitle" style="color:rgba(255,255,255,0.7)">Immediate triage entry</div></div>
+      </div>
+      <button class="modal-close" onclick="closeModal('emergency')" style="background:rgba(255,255,255,0.2);color:white">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:#fef2f2;border:1.5px solid #fca5a5;border-radius:10px;padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.85rem;color:#991b1b;font-weight:600">⚠️ Emergency Mode — All fields fast-tracked to ER team</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Patient Name</label><input class="form-control" type="text" placeholder="If known"></div>
+        <div class="form-group"><label class="form-label">Age (approx.)</label><input class="form-control" type="text" placeholder="~35"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Chief Complaint / Injury *</label><textarea class="form-control" rows="2" placeholder="Brief description of emergency..."></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Triage Level *</label><select class="form-control"><option value="">Select</option><option>🔴 Critical</option><option>🟠 Urgent</option><option>🟡 Semi-urgent</option><option>🟢 Non-urgent</option></select></div>
+        <div class="form-group"><label class="form-label">Brought By</label><select class="form-control"><option>Ambulance</option><option>Family</option><option>Police</option><option>Self</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Contact Person Phone</label><input class="form-control" type="tel" placeholder="Emergency contact number"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('emergency')">Cancel</button>
+      <button class="btn-submit" style="background:linear-gradient(135deg,#dc2626,#b91c1c);box-shadow:0 4px 12px rgba(220,38,38,0.4)" onclick="submitForm('emergency')">Activate Emergency</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Navigation
+  function showSection(section) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    const target = document.getElementById(section + '-section');
+    if (target) {
+      target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      document.getElementById('home-section').classList.add('active');
+    }
+  }
+
+  // Modal
+  function openModal(name) {
+    const modal = document.getElementById('modal-' + name);
+    if (modal) { modal.classList.add('active'); document.body.style.overflow = 'hidden'; }
+  }
+
+  function closeModal(name) {
+    const modal = document.getElementById('modal-' + name);
+    if (modal) { modal.classList.remove('active'); document.body.style.overflow = ''; }
+  }
+
+  // Close on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === this) { this.classList.remove('active'); document.body.style.overflow = ''; }
+    });
+  });
+
+  // Alert system
+  function showAlert(type, title, message, duration = 4000) {
+    const container = document.getElementById('alertContainer');
+    const alert = document.createElement('div');
+    alert.className = `alert alert-${type}`;
+    alert.innerHTML = `
+      <div class="alert-icon">${type === 'success' ? '✅' : '❌'}</div>
+      <div class="alert-content">
+        <div class="alert-title">${title}</div>
+        <div class="alert-msg">${message}</div>
+      </div>
+    `;
+    container.appendChild(alert);
+    setTimeout(() => { alert.style.opacity = '0'; alert.style.transform = 'translateX(100%)'; alert.style.transition = 'all 0.3s'; setTimeout(() => alert.remove(), 300); }, duration);
+  }
+
+  // Form submission handlers
+  const formConfig = {
+    register: {
+      validate: () => {
+        const f = document.getElementById('reg-fname').value;
+        const l = document.getElementById('reg-lname').value;
+        const p = document.getElementById('reg-phone').value;
+        const pw = document.getElementById('reg-pass').value;
+        const cp = document.getElementById('reg-cpass').value;
+        if (!f || !l || !p) { showAlert('error', 'Missing Fields', 'Please fill all required fields.'); return false; }
+        if (pw !== cp) { showAlert('error', 'Password Mismatch', 'Passwords do not match. Please try again.'); return false; }
+        return true;
+      },
+      success: { title: 'Patient Registration Successful', msg: 'Patient record created. Login credentials sent to registered email.' }
+    },
+    login: {
+      validate: () => {
+        const email = document.getElementById('login-email').value;
+        const pass = document.getElementById('login-pass').value;
+        if (!email || !pass) { showAlert('error', 'Missing Fields', 'Please enter email and password.'); return false; }
+        if (email !== 'demo@momscare.com' || pass !== 'demo123') { showAlert('error', 'Invalid Credentials', 'Email or password is incorrect. Please try again.'); return false; }
+        return true;
+      },
+      success: { title: 'Login Successful', msg: 'Welcome back! Redirecting to your patient portal...' }
+    },
+    appointment: {
+      validate: () => true,
+      success: { title: 'Appointment Booked Successfully', msg: 'Your appointment has been confirmed. SMS confirmation sent.' }
+    },
+    addDoctor: {
+      validate: () => true,
+      success: { title: 'Doctor Added Successfully', msg: 'Doctor profile created and assigned to the system.' }
+    },
+    pharmacy: {
+      validate: () => true,
+      success: { title: 'Medicine Order Placed Successfully', msg: 'Your order is being processed. Estimated ready time: 20 mins.' }
+    },
+    labTest: {
+      validate: () => true,
+      success: { title: 'Lab Test Booked Successfully', msg: 'Test slot confirmed. Please be fasting if required. Report in 24-48hrs.' }
+    },
+    admit: {
+      validate: () => true,
+      success: { title: 'Patient Admitted Successfully', msg: 'Patient has been assigned a bed and the care team notified.' }
+    },
+    discharge: {
+      validate: () => true,
+      success: { title: 'Patient Discharged Successfully', msg: 'Discharge summary generated and sent to patient\'s email.' }
+    },
+    billing: {
+      validate: () => true,
+      success: { title: 'Payment Completed Successfully', msg: 'Invoice generated. Receipt sent to registered contact.' }
+    },
+    medRecord: {
+      validate: () => true,
+      success: { title: 'Medical Record Updated Successfully', msg: 'Patient\'s medical record has been saved and encrypted.' }
+    },
+    staff: {
+      validate: () => true,
+      success: { title: 'Staff Added Successfully', msg: 'Staff profile created. Login credentials shared via email.' }
+    },
+    emergency: {
+      validate: () => true,
+      success: { title: '🚨 Emergency Activated', msg: 'ER team has been notified. Triage nurse dispatched immediately.' }
+    }
+  };
+
+  function submitForm(name) {
+    const config = formConfig[name];
+    if (!config) return;
+    if (config.validate && !config.validate()) return;
+    closeModal(name);
+    setTimeout(() => showAlert('success', config.success.title, config.success.msg), 200);
+  }
+
+  // Quick order from pharmacy page
+  function orderMed(medName) {
+    document.getElementById('pharm-med').value = medName;
+    openModal('pharmacy');
+  }
+
+  // Hero search
+  function handleSearch() {
+    const q = document.getElementById('heroSearch').value.trim();
+    if (!q) { showAlert('error', 'Empty Search', 'Please enter a search term.'); return; }
+    showAlert('success', 'Search Results', `Showing results for "${q}". Feature in development.`);
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.active').forEach(m => {
+        m.classList.remove('active'); document.body.style.overflow = '';
+      });
+    }
+  });
+</script>
+</body>
+</html>
